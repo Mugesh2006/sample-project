@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alex Rivera | Portfolio</title>
+  <style>
+    /* Reset & Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: #1f2937;
+      background-color: #f9fafb;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* Header & Navigation */
+    header {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 1.2rem 0;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #111827;
+      cursor: pointer;
+    }
+
+    .logo span {
+      color: #2563eb;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #4b5563;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #2563eb;
+    }
+
+    /* Page Switching Logic */
+    .page {
+      display: none;
+      flex: 1;
+    }
+
+    .page.active-page {
+      display: block;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 4.5rem 0;
+      background-color: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      color: #111827;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #4b5563;
+      max-width: 600px;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      background-color: #2563eb;
+      color: #ffffff;
+      padding: 0.7rem 1.4rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background-color 0.2s;
+    }
+
+    .btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    /* Projects Grid (Page 1) */
+    .projects {
+      padding: 4rem 0;
+    }
+
+    .projects h2,
+    .about-section h2 {
+      font-size: 1.75rem;
+      margin-bottom: 1.5rem;
+      color: #111827;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-img {
+      height: 150px;
+      width: 100%;
+    }
+
+    .card-content {
+      padding: 1.5rem;
+    }
+
+    .card-content h3 {
+      margin-bottom: 0.5rem;
+      color: #111827;
+    }
+
+    .card-content p {
+      color: #4b5563;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .tag {
+      display: inline-block;
+      background-color: #eff6ff;
+      color: #2563eb;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      margin-right: 0.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    /* About & Contact (Page 2) */
+    .about-section {
+      padding: 4rem 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .about-section p {
+      color: #4b5563;
+      margin-bottom: 1rem;
+    }
+
+    .about-section h3 {
+      margin: 1.5rem 0 0.75rem;
+      color: #111827;
+    }
+
+    .contact-box {
+      background: #ffffff;
+      padding: 2rem;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.65rem;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+
+    .success-msg {
+      display: none;
+      margin-top: 1rem;
+      color: #059669;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #ffffff;
+      border-top: 1px solid #e5e7eb;
+      text-align: center;
+      padding: 1.5rem 0;
+      color: #6b7280;
+      font-size: 0.9rem;
+      margin-top: auto;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Navigation -->
+  <header>
+    <div class="container nav-container">
+      <a class="logo" onclick="showPage('work')">Alex<span>.dev</span></a>
+      <nav>
+        <ul>
+          <li><a id="nav-work" class="active" onclick="showPage('work')">Work</a></li>
+          <li><a id="nav-about" onclick="showPage('about')">About & Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PAGE 1: WORK & PROJECTS -->
+  <main id="page-work" class="page active-page">
+    <section class="hero">
+      <div class="container">
+        <h1>Hi, I'm Alex Rivera.</h1>
+        <p>A front-end developer and UI designer building clean, accessible, and fast web experiences.</p>
+        <button class="btn" onclick="showPage('about')">Get in Touch</button>
+      </div>
+    </section>
+
+    <section class="projects">
+      <div class="container">
+        <h2>Selected Projects</h2>
+        <div class="project-grid">
+          
+          <article class="card">
+            <div class="card-img" style="background-color: #3b82f6;"></div>
+            <div class="card-content">
+              <h3>TaskFlow App</h3>
+              <p>A minimalist productivity tracker built with vanilla JavaScript and local storage.</p>
+              <span class="tag">HTML/CSS</span>
+              <span class="tag">JavaScript</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-img" style="background-color: #10b981;"></div>
+            <div class="card-content">
+              <h3>EcoShop Storefront</h3>
+              <p>Responsive e-commerce product page featuring dynamic cart filtering and checkout UI.</p>
+              <span class="tag">UI Design</span>
+              <span class="tag">CSS Grid</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-img" style="background-color: #8b5cf6;"></div>
+            <div class="card-content">
+              <h3>WeatherDash</h3>
+              <p>Real-time weather forecasting dashboard powered by open meteorological APIs.</p>
+              <span class="tag">REST API</span>
+              <span class="tag">Frontend</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PAGE 2: ABOUT & CONTACT -->
+  <main id="page-about" class="page">
+    <section class="about-section">
+      <div class="container about-grid">
+        <div>
+          <h2>About Me</h2>
+          <p>I am a web developer passionate about turning complex problems into simple, intuitive designs. With 3+ years of experience, I focus on writing clean code and creating seamless user journeys.</p>
+          <p>When I'm not coding, you can find me hiking, reading sci-fi novels, or experimenting with coffee brewing methods.</p>
+          
+          <h3>Core Skills</h3>
+          <div class="skills-list">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3 / Flexbox / Grid</span>
+            <span class="tag">JavaScript (ES6+)</span>
+            <span class="tag">Responsive Design</span>
+            <span class="tag">Git & GitHub</span>
+            <span class="tag">Figma</span>
+          </div>
+        </div>
+
+        <div class="contact-box">
+          <h2>Send a Message</h2>
+          <form id="contact-form" onsubmit="handleForm(event)">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your Name" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="How can we work together?" required></textarea>
+            </div>
+            
+            <button type="submit" class="btn">Send Message</button>
+            <p id="success-msg" class="success-msg">Thanks! Your message has been sent.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Alex Rivera. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Page Navigation & Form Script -->
+  <script>
+    function showPage(pageName) {
+      // Hide all pages
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active-page');
+      });
+      // Remove active state from nav links
+      document.querySelectorAll('nav a').forEach(link => {
+        link.classList.remove('active');
+      });
+
+      // Show selected page and highlight nav link
